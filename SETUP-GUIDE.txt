@@ -1,0 +1,36 @@
+IBRALEBBE GLOBAL ENTERPRISES — WEBSITE SETUP
+
+Includes public website, admin login, product admin dashboard, separate CSS/JS, Supabase SQL and the supplied company reference image.
+
+1) Create a Supabase project at https://supabase.com/
+2) In Project Settings > API, copy Project URL and anon/public key.
+3) Paste them into js/supabaseClient.js. Never use service_role/secret key in browser files.
+4) Open Supabase SQL Editor and run all of supabase/setup.sql.
+5) In Supabase Authentication > Users, create an admin user with email/password. Disable public sign-ups.
+6) Copy that user's UUID and run:
+   insert into public.admins(user_id) values ('PASTE-ADMIN-USER-UUID');
+7) Deploy the contents of this folder to the GitHub repository connected to Netlify.
+   For static HTML: build command blank, publish directory "." (if index.html is in repository root).
+8) Public website: /
+   Admin login: /login.html
+   Admin dashboard: /admin.html
+9) After deployment, add https://ibralebbe-global-enterprises.vercel.app/ as a URL-prefix property in Google Search Console and submit /sitemap.xml.
+
+Admin dashboard supports adding, editing, deleting, publishing/unpublishing products and uploading product images.
+Public catalogue loads active products from Supabase. Display prices are intentionally omitted as the supplied brief says no prices.
+The public website is installable as a PWA on supported Android and Windows browsers. Deploy the site over HTTPS; visitors can use the Install App button or their browser menu.
+
+Details taken from the supplied company brief:
+- Company: Ibralebbe Global Enterprises (Private) Limited
+- Established: 2026
+- Activity: Import & Export
+- Address: 31/3, Block "J" East, Hijra 4th Road, Sammanthurai, Sri Lanka
+- Imports: tea, fertilizers
+- Exports: king coconut (fresh/tender coconut), king fresh tapioca, cyber fresh tapioca
+- Markets: United States, Canada, European countries, UAE, Dubai, Saudi Arabia, India, China, Qatar, Kuwait
+- Languages: English, Arabic (language selector not implemented in this starter version)
+- Phone/WhatsApp: +94 77 040 4967
+- Business email: igeofsrilanka@gmail.com
+
+Social media links were blank in the supplied brief and are not invented.
+The exact spelling of "King Fresh Tapioca" and "Cyber Fresh Tapioca" is retained from the brief; please verify before publishing.

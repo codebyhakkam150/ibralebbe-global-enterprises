@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Admin | Ibralebbe Global Enterprises</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="adminbody">
+    <header>
+        <a class="brand" href="index.html">
+            <img src="assets/logo.png" alt="Ibralebbe Global Enterprises">
+        </a>
+        <button id="logout">Sign out</button>
+    </header>
+
+    <main class="adminmain">
+        <p class="eyebrow">PRODUCT MANAGEMENT</p>
+        <h1>Manage catalogue</h1>
+        <a class="import-link" href="index.html#imports">View import products on website ↗</a>
+
+        <section class="adminpanel">
+            <h2 id="formTitle">Add product</h2>
+
+            <form id="productForm">
+                <input type="hidden" id="pid">
+
+                <label>Product name *</label>
+                <input id="pname" required maxlength="120" placeholder="e.g. King Coconut">
+
+                <label>Category</label>
+                <select id="category">
+                    <option value="export">Export product</option>
+                    <option value="import">Import product</option>
+                </select>
+
+                <label>Description</label>
+                <textarea id="description" rows="4" placeholder="Product details and specifications"></textarea>
+
+                <label>Product image (JPG, PNG, WebP; max 5MB)</label>
+                <input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+
+                <label>Display order</label>
+                <input id="sort" type="number" value="0">
+
+                <label class="check">
+                    <input id="active" type="checkbox" checked>
+                    Publish on website
+                </label>
+
+                <button class="btn green" id="save">Save product</button>
+                <button class="btn cancel" id="cancel" type="button" hidden>Cancel</button>
+                <p id="adminMessage" class="msg"></p>
+            </form>
+        </section>
+
+        <section class="adminpanel">
+            <h2>Existing products</h2>
+            <div id="adminList">Loading…</div>
+        </section>
+    </main>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>
